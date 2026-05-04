@@ -1,0 +1,101 @@
+# Telegram Bot Configuration
+bot:
+  # Bot token from @BotFather
+  token: "YOUR_BOT_TOKEN_HERE"
+
+  # Bot mode: "bot" or "user"
+  mode: "bot"
+
+  # User account credentials (only if mode = "user")
+  api_id: 0
+  api_hash: ""
+  phone: ""
+
+  # Session file location
+  session_name: "sessions/bot_session"
+
+# Database Configuration
+database:
+  host: "localhost"
+  port: 5433
+  user: "postgres"
+  password: "postgres"
+  database: "telegram_group_bot"
+  pool_size: 10
+  max_overflow: 20
+
+# Redis Configuration
+redis:
+  host: "localhost"
+  port: 6380
+  db: 0
+  password: ""
+
+# LLM Configuration
+llm:
+  provider: "doubao"  # doubao, openai, anthropic
+  api_key: "YOUR_API_KEY_HERE"
+  model: "doubao-pro-32k"
+  temperature: 0.7
+  max_tokens: 2000
+
+  # Doubao specific
+  doubao:
+    endpoint: "https://ark.cn-beijing.volces.com/api/v3"
+    model_id: "ep-xxxxx"
+
+# RAG Configuration
+rag:
+  enabled: true
+  collection_name: "telegram_group_kb"
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 3
+  similarity_threshold: 0.7
+
+# Translation Configuration
+translation:
+  enabled: true
+  source_lang: "zh"
+  target_lang: "ru"
+  provider: "doubao"
+
+# Auto Reply Configuration
+auto_reply:
+  enabled: true
+  typing_delay: true
+  min_typing_time: 2
+  max_typing_time: 5
+  reply_delay_min: 3
+  reply_delay_max: 8
+
+# Service Request Configuration
+service_request:
+  keywords:
+    - "人工"
+    - "客服"
+    - "联系"
+    - "咨询"
+    - "помощь"
+    - "оператор"
+    - "связаться"
+  auto_create_ticket: true
+  ticket_timeout_hours: 24
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "json"
+  file: "logs/bot.log"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Server Configuration
+server:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  reload: true
+  cors_origins:
+    - "http://localhost:5174"
+    - "http://localhost:3000"
