@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sess
 from sqlalchemy.orm import declarative_base
 from loguru import logger
 
-from ..config.settings import settings
+from config.settings import settings
 
 # Create async engine
 engine = create_async_engine(

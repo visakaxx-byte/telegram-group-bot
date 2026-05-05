@@ -8,11 +8,11 @@ from sqlalchemy import select, func, and_, or_, desc
 from typing import List, Optional
 from datetime import datetime, timedelta
 
-from ..database.models import (
+from database.models import (
     Group, Merchant, GroupMember, Message, Conversation,
     Ticket, Staff, KnowledgeDoc
 )
-from .schemas import (
+from api.schemas import (
     GroupResponse, GroupDetailResponse, GroupCreate, GroupUpdate,
     MerchantResponse, GroupMemberResponse,
     MessageResponse, MessageWithMerchant,
@@ -23,7 +23,7 @@ from .schemas import (
     StatsOverviewResponse,
     PaginatedResponse, BaseResponse
 )
-from ..database import get_db
+from database import get_db
 from loguru import logger
 
 
